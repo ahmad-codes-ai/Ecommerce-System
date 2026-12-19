@@ -6,6 +6,13 @@
             "email": "ali@gmail.com",
             "password": "1122",
             "location": "lahore"
+        },
+        {
+            "id": 2,
+            "name": "tets",
+            "email": "test",
+            "password": "test",
+            "location": "test"
         }
     ]
 }

@@ -7,6 +7,14 @@
             "password": "1122",
             "location": "lahore",
             "earning": 7
+        },
+        {
+            "id": 2,
+            "name": "test",
+            "email": "tests",
+            "password": "tests",
+            "location": "test",
+            "earning": 7
         }
     ]
 }
