@@ -55,8 +55,8 @@ def login(email,pas,actor='user'):
                 data = json.load(f)
             for user in data['main_list']:
                 if user['email'] == email:
-                    if user['password'] == pas:
-                        u = models.User(user['id'],user['name'],email,pas,user['location'])
+                    if user['password'] == pas: # On each login a new user instance?
+                        u = models.User(user['id'],user['name'],email,pas,user['location'])  
                         return u
 
                     else:

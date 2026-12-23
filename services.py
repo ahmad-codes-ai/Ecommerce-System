@@ -342,3 +342,107 @@ def get_completed_orders_rider(id):
             result.append([order,orders[order]['total']])
 
     return result
+
+
+# User related new methods
+
+
+def user_exist(uid):
+    users = models.DB.load_users()
+
+    for user in users['main_list']:
+        if user['id'] == uid:
+            return True
+    return False
+
+
+def get_user_cart(uid):
+    carts = models.DB.load_carts()
+
+    for cart in carts['main_list']:
+        if cart['id'] == uid:
+            return cart
+
+    d = {'id':uid,'items':[]}
+    carts['main_list'].append(d)
+    models.DB.put_cart(carts)
+
+    return d
+
+
+def item_in_cart(uid,pid):
+
+    if user_exist(uid):
+        user_cart = get_user_cart(uid)
+        for p,q in user_cart['items']:
+            if p == pid:
+                return True
+        return False
+    
+    return False
+
+
+def increase_quantity_cart(uid,pid,quan):
+    carts = models.DB.load_carts()
+
+    if user_exist(uid):
+        user_cart = get_user_cart(uid)
+        print(f"User cart before loop: {user_cart}")
+        idx = 0
+        for p,q in user_cart['items']:
+            idx+=1
+            print("I entered for loop")
+            print(p,q)
+            if p == pid:
+                print("The condition is true")
+                q += quan
+                user_cart['items'][idx-1][-1] = q
+                update_user_cart(uid,pid,q)
+
+                # print(f"q new val: {q}")  # Need to put this back in the user_cart and then in main json file
+                # print(f"The cart of user is right now : {user_cart}")
+                # models.DB.put_cart(carts)
+                return True
+        return False
+    return False
+
+
+def update_user_cart(uid,pid,quan):
+    carts = models.DB.load_carts()
+    print(f"The value of quan provdided in update user is : {quan}")
+    if item_in_cart(uid,pid):
+        print("I passed the item in cart thing")
+        for cart in carts['main_list']:
+            if cart['id'] == uid:  # Check true
+                for item in cart['items']:
+                    if item[0] == pid:
+                        item[1] = quan
+                        print(f"The cart while going to be put in db is : {cart}")
+                        models.DB.put_cart(carts)
+                        return True 
+        return False
+
+
+
+def add_to_cart(uid,pid,quan):
+    carts = models.DB.load_carts()
+
+    if user_exist(uid):
+        user_cart = get_user_cart(uid)
+
+        if item_in_cart(uid,pid):
+            print("I entered the if in add to cart to increase quan")
+            increase_quantity_cart(uid,pid,quan)   # This is not updating carts.json
+            return True
+        
+        user_cart['items'].append([pid,quan])
+        update_user_cart(uid,pid,quan)
+
+        models.DB.put_cart(carts)
+        return True
+    else:
+        return False
+
+
+s = add_to_cart(3,3,5)
+print(s)

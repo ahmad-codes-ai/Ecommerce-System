@@ -1,0 +1,14 @@
+1: On every login a new user instance is created due to which the history of previous instance is going
+means if user has a cart before then he logged out and log back in the products in cars reset bcz of 
+the new instance been created of the user class each time need to fix this.
+
+
+Sol:
+    I guess to solve we can remove the instance creation and handle everything by ids and all and load 
+    data based on ids instead of creating new instances.
+
+    The drivers dont have this problem bcz there everything works by ids and DB, means to update a driver 
+    earning to or to add earning orders to driver we are using ids of driver same can be used for customer
+    side to save products in the cart and to remove empty cart and all.
+
+    The carts.json is also now been utalized all saved for object within that session.
