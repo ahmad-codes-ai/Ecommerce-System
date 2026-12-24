@@ -370,10 +370,9 @@ def get_user_cart(uid):
     return d
 
 
-def item_in_cart(uid,pid):
+def item_in_cart(user_cart,uid,pid):
 
     if user_exist(uid):
-        user_cart = get_user_cart(uid)
         for p,q in user_cart['items']:
             if p == pid:
                 return True
@@ -383,18 +382,15 @@ def item_in_cart(uid,pid):
 
 
 def increase_quantity_cart(uid,pid,quan):
-    carts = models.DB.load_carts()
 
     if user_exist(uid):
         user_cart = get_user_cart(uid)
-        print(f"User cart before loop: {user_cart}")
         idx = 0
+
         for p,q in user_cart['items']:
             idx+=1
-            print("I entered for loop")
-            print(p,q)
+            
             if p == pid:
-                print("The condition is true")
                 q += quan
                 user_cart['items'][idx-1][-1] = q
                 update_user_cart(uid,pid,q)
@@ -407,20 +403,27 @@ def increase_quantity_cart(uid,pid,quan):
     return False
 
 
-def update_user_cart(uid,pid,quan):
+def update_user_cart(uid,pid,quan):   # This has problems
     carts = models.DB.load_carts()
-    print(f"The value of quan provdided in update user is : {quan}")
-    if item_in_cart(uid,pid):
-        print("I passed the item in cart thing")
+    user_cart = get_user_cart(uid)
+    if item_in_cart(user_cart,uid,pid):
+
         for cart in carts['main_list']:
-            if cart['id'] == uid:  # Check true
+            if cart['id'] == uid:  
                 for item in cart['items']:
                     if item[0] == pid:
                         item[1] = quan
-                        print(f"The cart while going to be put in db is : {cart}")
                         models.DB.put_cart(carts)
-                        return True 
-        return False
+                        return True                    
+    else:
+
+        for cart in carts['main_list']:
+            if cart['id'] == uid:
+                cart['items'].append([pid,quan])
+                models.DB.put_cart(carts)
+                return True
+            
+    return False
 
 
 
@@ -430,19 +433,15 @@ def add_to_cart(uid,pid,quan):
     if user_exist(uid):
         user_cart = get_user_cart(uid)
 
-        if item_in_cart(uid,pid):
-            print("I entered the if in add to cart to increase quan")
+        if item_in_cart(user_cart,uid,pid):
             increase_quantity_cart(uid,pid,quan)   # This is not updating carts.json
             return True
         
         user_cart['items'].append([pid,quan])
-        update_user_cart(uid,pid,quan)
-
-        models.DB.put_cart(carts)
-        return True
+        return update_user_cart(uid,pid,quan)
     else:
         return False
 
 
-s = add_to_cart(3,3,5)
+s = add_to_cart(2,5,5)    # Already existing product update working and new products been added too
 print(s)
