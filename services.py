@@ -344,6 +344,7 @@ def get_completed_orders_rider(id):
     return result
 
 
+
 # User related new methods
 
 
@@ -442,6 +443,34 @@ def add_to_cart(uid,pid,quan):
     else:
         return False
 
+def remove_item_from_cart(uid,pid):
+    carts = models.DB.load_carts()
+    idx = 0
+    for cart in carts['main_list']:
+        if cart['id'] == uid:
 
-s = add_to_cart(2,5,5)    # Already existing product update working and new products been added too
+            for product in cart['items']:
+                idx+=1
+                if product[0] == pid:
+                    del cart['items'][idx-1]
+                    models.DB.put_cart(carts)
+                    return True
+    return False
+
+
+def clear_cart(uid):
+    carts = models.DB.load_carts()
+    idx = 0
+    for cart in carts['main_list']:
+        idx+=1
+        if cart['id'] == uid:
+            del carts['main_list'][idx-1]
+            models.DB.put_cart(carts)
+            return True
+    return False
+
+
+# Driver related methods already reading writing to DB.
+
+s = clear_cart(2)    # Already existing product update working and new products been added too
 print(s)
