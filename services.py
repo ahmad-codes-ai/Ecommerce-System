@@ -57,14 +57,6 @@ def sell_prod(id,quan):
 
         
 
-def save_cart(customer):
-    carts = models.DB.load_carts()
-
-    carts[customer.id] = customer.cart
-
-    models.DB.put_cart(carts)
-
-
 def show_products():
     products = models.DB.load_products()
     print("ID \t \t Name \t \t \tPrice")
@@ -132,7 +124,7 @@ def get_product_cost_price(id):
  
 def get_cart_total(cart):
     total = 0
-    for id,quan in cart:
+    for id,quan in cart['items']:
         price = get_product_sale_price(id) * quan
         total+=price
     return total 
@@ -140,30 +132,31 @@ def get_cart_total(cart):
 
 def get_cart_cost(cart):
     total = 0
-    for id,quan in cart:
+    for id,quan in cart['items']:
         price = get_product_cost_price(id) * quan
         total+=price
     return total
 
 
 
-def checkout(customer):
-    if len(customer.cart) > 0:
+def checkout(customer,uid):
+    user_cart = get_user_cart(uid)
+
+    if len(user_cart['items']) > 0:
 
         # Order Related Logic
         orders = models.DB.load_orders()
-        cart = customer.cart
-        cart_total = get_cart_total(cart)
-        cart_cost = get_cart_cost(cart)
+        cart_total = get_cart_total(user_cart)
+        cart_cost = get_cart_cost(user_cart)
         order_id = f"{customer.id}_{len(orders)}"
-        d = {'products':cart,'total':cart_total,'status':'pending','driver_id':None,'city':customer.location}
+        d = {'products':user_cart['items'],'total':cart_total,'status':'pending','driver_id':None,'city':customer.location}
         orders[order_id] = d
-        customer.clear_cart()
+        clear_cart(uid)
         models.DB.put_orders(orders)
 
         # Selling and updating product and finance
 
-        for id,quan in cart:
+        for id,quan in user_cart['items']:
             result = sell_prod(id,quan)
 
         if result:
@@ -190,14 +183,13 @@ def get_product_stock(id):
         return False
 
 
-def show_all_orders(customer):
-    id = customer.id
+def show_all_orders(customer_id):
 
     orders = models.DB.load_orders()
 
     for order,details in orders.items():
         cust = order.split('_')
-        if int(cust[0]) == id:
+        if int(cust[0]) == customer_id:
             print(f"{order} - {orders[order]['total']} - {orders[order]['status']}")
 
 
@@ -460,17 +452,12 @@ def remove_item_from_cart(uid,pid):
 
 def clear_cart(uid):
     carts = models.DB.load_carts()
-    idx = 0
     for cart in carts['main_list']:
-        idx+=1
         if cart['id'] == uid:
-            del carts['main_list'][idx-1]
+            cart['items'] = []
             models.DB.put_cart(carts)
             return True
     return False
 
 
 # Driver related methods already reading writing to DB.
-
-s = clear_cart(2)    # Already existing product update working and new products been added too
-print(s)

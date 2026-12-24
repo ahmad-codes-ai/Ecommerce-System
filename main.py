@@ -153,6 +153,7 @@ class App():
         print("Thanks For using Bye!")
         self.is_running = False
 
+# User Handlers
 
     def handle_browse_products(self):
         services.show_products()
@@ -163,8 +164,8 @@ class App():
             return 
 
         if services.product_exist(id):
-            quantity = int(input("Enter the quantity: "))
-            result = self.current_user.add_item_to_cart(id,quantity)
+            quantity = int(input("Enter the quantity: "))              # How to get the id of user ??
+            result = services.add_to_cart(self.current_user.id,id,quantity)
 
             if result:
                 print("The item has been added to your cart")
@@ -180,7 +181,7 @@ class App():
 
         if services.product_exist(id):
             quan = int(input("Enter the quantity: "))
-            result = self.current_user.add_item_to_cart(id,quan)
+            result = services.add_to_cart(self.current_user.id,id,quan)
 
             if result:
                 print("Item Successfully added in cart")
@@ -192,7 +193,7 @@ class App():
 
 
     def handle_checkout(self):
-        result = services.checkout(self.current_user)
+        result = services.checkout(self.current_user,self.current_user.id)
 
         if result:
             print(f"You order has been placed and your cart is now empty. Your order id is: {result} remeber this to track order")
@@ -201,25 +202,29 @@ class App():
 
 
     def handle_show_cart(self):
-        if len(self.current_user.cart) > 0:
-            print(f"Your cart: {self.current_user.cart}")
+        user_cart = services.get_user_cart(self.current_user.id)
+        if len(user_cart['items']) > 0:
+            print(f"Your cart: {user_cart}")
         else:
             print("Your cart is empty []")
 
 
     def handle_remove_item_from_cart(self):
-        if len(self.current_user.cart) > 0:
+        user_cart = services.get_user_cart(self.current_user.id)
+
+        if len(user_cart['items']) > 0:
             print("-------------- Your Cart ----------------")
-            print(self.current_user.cart)
+            print(user_cart)
 
             id = input("Enter the id of which product you wanna remove: ")
-            self.current_user.remove_item_from_cart(id)
+            services.remove_item_from_cart(self.current_user.id,id)
         else:
             print("Your cart is empty nothing to remove")
 
 
     def handle_show_order_status(self):
-        services.show_all_orders(self.current_user)
+
+        services.show_all_orders(self.current_user.id)
 
         user = input("Enter id of any order to see details or enter (q) for exit: ")
 
@@ -232,6 +237,8 @@ class App():
     def handle_show_all_products(self):
         services.show_products()
 
+
+# Admin handlers.
 
     def handle_add_product(self):
         name = input("Enter name of the product: ")

@@ -526,23 +526,6 @@ ADMIN_TOOLS = {
 
  # Tools registery
 CUSTOMER_TOOLS = {
-    'save_cart': {
-        'function': save_cart,
-        'schema': {
-            'name': 'save_cart',
-            'description': 'Save the customer cart to the database',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'customer': {
-                        'type': 'OBJECT',
-                        'description': 'The customer object whose cart will be saved'
-                    }
-                },
-                'required': ['customer']
-            }
-        }
-    },
     'show_products': {
         'function': show_products,
         'schema': {

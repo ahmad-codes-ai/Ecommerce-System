@@ -8,31 +8,6 @@ class User():
         self.email = email
         self.password = pas 
         self.location = loc
-        self.cart = []
-
-    def add_item_to_cart(self,id,quan):
-        products = DB.load_products()
-
-        for product in products['main_list']:
-            if product['id'] == id:
-                if product['quantity'] >= quan:
-                    detail = [id,quan]
-                    self.cart.append(detail)
-                    return True
-                return False
-            
-
-    def view_cart(self):
-        carts = DB.load_carts()
-        data = carts.get(self.id)
-        return data
-
-    def remove_item_from_cart(self,id):
-        self.cart = [item for item in self.cart if item[0]!=id]
-
-
-    def clear_cart(self):
-        self.cart = []
 
         
 class Driver():
@@ -140,6 +115,7 @@ class DB():
 
     @staticmethod
     def put_cart(data):
+        print("The put cart is called")
         with open('Data/carts.json','w') as f:
             json.dump(data,f,indent=4)
 
