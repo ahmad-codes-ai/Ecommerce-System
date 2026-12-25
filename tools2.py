@@ -1047,16 +1047,16 @@ CUSTOMER_TOOLS = {
             'parameters': {
                 'type': 'OBJECT',
                 'properties': {
-                    'customer': {
-                        'type': 'OBJECT',
-                        'description': 'The customer object checking out'
-                    },
-                    'uid': {
+                    'user_id': {
                         'type': 'INTEGER',
-                        'description': 'The user ID checking out'
+                        'description': 'The ID of the user checking out'
+                    },
+                    'user_location': {
+                        'type': 'STRING',
+                        'description': 'The city/location of the user for delivery'
                     }
                 },
-                'required': ['customer', 'uid']
+                'required': ['user_id', 'user_location']
             }
         }
     },

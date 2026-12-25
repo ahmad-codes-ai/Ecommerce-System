@@ -56,8 +56,8 @@ def login(email,pas,actor='user'):
             for user in data['main_list']:
                 if user['email'] == email:
                     if user['password'] == pas: # On each login a new user instance?
-                        u = models.User(user['id'],user['name'],email,pas,user['location'])  
-                        return u
+                        user_detail = {'name':user['name'], 'locations':user['location'], 'uid':user['id'],'role':'user'}
+                        return user_detail
 
                     else:
                         return False
@@ -69,8 +69,8 @@ def login(email,pas,actor='user'):
             for driver in data['main_list']:
                 if driver['email'] == email:
                     if driver['password'] == pas:
-                        u = models.Driver(driver['id'],driver['name'],email,pas,driver['location'])
-                        return u
+                        d_details = {'name':driver['name'],'locations':driver['location'],'uid':driver['id'],'role':'driver'}
+                        return d_details
                     else:
                         return False
 

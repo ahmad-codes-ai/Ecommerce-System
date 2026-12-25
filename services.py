@@ -54,6 +54,7 @@ def sell_prod(id,quan):
                 add_profit_finance(total - cost)
                 return True
             return False
+        return False
 
         
 
@@ -148,8 +149,13 @@ def get_cart_cost(cart):
 
 
 
-def checkout(customer,uid):
-    user_cart = get_user_cart(uid)
+def checkout(user_id,user_location,):   # Will get customer dict
+
+    # This is returning false while creating the order and thats why finance and all is never runned but order created
+    # Thats why ai says error occured while order has still been placed 
+
+
+    user_cart = get_user_cart(user_id)
 
     if len(user_cart['items']) > 0:
 
@@ -157,10 +163,10 @@ def checkout(customer,uid):
         orders = models.DB.load_orders()
         cart_total = get_cart_total(user_cart)
         cart_cost = get_cart_cost(user_cart)
-        order_id = f"{customer.id}_{len(orders)}"
-        d = {'products':user_cart['items'],'total':cart_total,'status':'pending','driver_id':None,'city':customer.location}
+        order_id = f"{user_id}_{len(orders)}"
+        d = {'products':user_cart['items'],'total':cart_total,'status':'pending','driver_id':None,'city':user_location}
         orders[order_id] = d
-        clear_cart(uid)
+        clear_cart(user_id)       # This here is clearing the cart so when sell prod is reached it give false bcz no item
         models.DB.put_orders(orders)
 
         # Selling and updating product and finance
@@ -170,6 +176,8 @@ def checkout(customer,uid):
 
         if result:
             return order_id
+        else:
+            return False
         
     return False
 

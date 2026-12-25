@@ -103,14 +103,14 @@ user_agent = Agent("This is the user in an ecommmerice store answer in 3-4 lines
 
 
 
-while True:
+# while True:
 
-    u = input("You: ")
+#     u = input("You: ")
 
-    if u == 'q':
-        break
+#     if u == 'q':
+#         break
 
-    user_agent.run(u)
+#     user_agent.run(u)
 
 
 
