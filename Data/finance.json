@@ -83,13 +83,22 @@
         {
             "task": "delivery_cost",
             "amount": -7
+        },
+        {
+            "task": "sold_prod",
+            "amount": 3000
+        },
+        {
+            "task": "sold_prod",
+            "amount": 285
         }
     ],
     "total_spent": 25970,
-    "total_revenu": 21000,
-    "total_profit": 6000,
+    "total_revenu": 24285,
+    "total_profit": 7150,
     "sold_products_count": {
         "2": 3,
-        "1": 6
+        "1": 8,
+        "3": 3
     }
 }

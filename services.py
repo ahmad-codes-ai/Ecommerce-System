@@ -41,7 +41,9 @@ def sell_prod(id,quan):
 
     for product in products['main_list']:
         if product['id'] == id:
+            print("from sell prod i passed id check")
             if product['quantity'] - quan > 0:
+                print("from sell prod i passed quan check")
                 product['quantity']-=quan
                 total = product['selling_price'] * quan
                 cost = product['cost_price'] * quan
@@ -53,8 +55,12 @@ def sell_prod(id,quan):
                 add_log_finance('sold_prod',total)
                 add_profit_finance(total - cost)
                 return True
-            return False
-        return False
+            else:
+                print("in sell prod will hit false bcz of quan")
+                return False
+        
+    print("in sell prod will hit false bcz of ")
+    return False
 
         
 
@@ -158,27 +164,33 @@ def checkout(user_id,user_location,):   # Will get customer dict
     user_cart = get_user_cart(user_id)
 
     if len(user_cart['items']) > 0:
+        print(f"I passed the first user cart items if")
 
         # Order Related Logic
         orders = models.DB.load_orders()
         cart_total = get_cart_total(user_cart)
         cart_cost = get_cart_cost(user_cart)
         order_id = f"{user_id}_{len(orders)}"
-        d = {'products':user_cart['items'],'total':cart_total,'status':'pending','driver_id':None,'city':user_location}
-        orders[order_id] = d
-        clear_cart(user_id)       # This here is clearing the cart so when sell prod is reached it give false bcz no item
-        models.DB.put_orders(orders)
-
-        # Selling and updating product and finance
 
         for id,quan in user_cart['items']:
-            result = sell_prod(id,quan)
+            result = sell_prod(str(id),quan)
 
         if result:
+            # Selling and updating product and finance
+
+            print("I am in inside the result if")
+            d = {'products':user_cart['items'],'total':cart_total,'status':'pending','driver_id':None,'city':user_location}
+            orders[order_id] = d      
+            models.DB.put_orders(orders)
+
+            clear_cart(user_id) 
             return order_id
-        else:
-            return False
         
+        else:
+            print("I will hit false bcz of not result")
+            return False
+
+    print("I will hit false bcz of user cart items len is not > 0")
     return False
 
 

@@ -4,7 +4,7 @@
             "name": "Phone",
             "cost_price": 1000,
             "selling_price": 1500,
-            "quantity": 4,
+            "quantity": 2,
             "id": "1"
         },
         {
@@ -18,7 +18,7 @@
             "name": "earbuds",
             "cost_price": 45,
             "selling_price": 95,
-            "quantity": 20,
+            "quantity": 17,
             "id": "3"
         }
     ]
