@@ -2,83 +2,39 @@
     "logs": [
         {
             "task": "add_prod",
-            "amount": -10000
+            "amount": -24000
         },
         {
             "task": "add_prod",
-            "amount": -15000
-        },
-        {
-            "task": "sold_prod",
-            "amount": 4000
-        },
-        {
-            "task": "sold_prod",
-            "amount": 1500
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "sold_prod",
-            "amount": 8000
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "sold_prod",
-            "amount": 1500
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "sold_prod",
-            "amount": 1500
-        },
-        {
-            "task": "sold_prod",
-            "amount": 1500
-        },
-        {
-            "task": "sold_prod",
-            "amount": 1500
-        },
-        {
-            "task": "sold_prod",
-            "amount": 1500
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
-        },
-        {
-            "task": "delivery_cost",
-            "amount": -7
+            "amount": -25000
         },
         {
             "task": "add_prod",
-            "amount": -900
+            "amount": -1500
         },
         {
-            "task": "delivery_cost",
-            "amount": -7
+            "task": "restock_prod",
+            "amount": -2250
+        },
+        {
+            "task": "add_prod",
+            "amount": -22500
+        },
+        {
+            "task": "sold_prod",
+            "amount": 7400
+        },
+        {
+            "task": "sold_prod",
+            "amount": 180
+        },
+        {
+            "task": "sold_prod",
+            "amount": 6000
+        },
+        {
+            "task": "sold_prod",
+            "amount": 5900
         },
         {
             "task": "delivery_cost",
@@ -86,19 +42,16 @@
         },
         {
             "task": "sold_prod",
-            "amount": 3000
-        },
-        {
-            "task": "sold_prod",
-            "amount": 285
+            "amount": 180
         }
     ],
-    "total_spent": 25970,
-    "total_revenu": 24285,
-    "total_profit": 7150,
+    "total_spent": 75257,
+    "total_revenu": 19660,
+    "total_profit": 7940,
     "sold_products_count": {
-        "2": 3,
-        "1": 8,
-        "3": 3
+        "2": 2,
+        "3": 4,
+        "1": 3,
+        "4": 2
     }
 }

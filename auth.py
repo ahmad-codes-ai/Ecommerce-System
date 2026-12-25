@@ -45,7 +45,7 @@ def sign_up(name,email,pas,loc,actor='user'):
 def login(email,pas,actor='user'):
 
     if email == 'admin' and pas == 'admin123':
-        return 'admin'
+        return {'role':'admin','name':'Ahmad'}
     
     else:
 
@@ -56,7 +56,7 @@ def login(email,pas,actor='user'):
             for user in data['main_list']:
                 if user['email'] == email:
                     if user['password'] == pas: # On each login a new user instance?
-                        user_detail = {'name':user['name'], 'locations':user['location'], 'uid':user['id'],'role':'user'}
+                        user_detail = {'name':user['name'], 'location':user['location'], 'uid':user['id'],'role':'user'}
                         return user_detail
 
                     else:
@@ -69,7 +69,7 @@ def login(email,pas,actor='user'):
             for driver in data['main_list']:
                 if driver['email'] == email:
                     if driver['password'] == pas:
-                        d_details = {'name':driver['name'],'locations':driver['location'],'uid':driver['id'],'role':'driver'}
+                        d_details = {'name':driver['name'],'location':driver['location'],'uid':driver['id'],'role':'driver'}
                         return d_details
                     else:
                         return False

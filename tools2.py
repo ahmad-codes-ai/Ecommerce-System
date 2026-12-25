@@ -356,133 +356,6 @@ ADMIN_TOOLS = {
             }
         }
     },
-    'update_admin_balance': {
-        'function': update_admin_balance,
-        'schema': {
-            'name': 'update_admin_balance',
-            'description': 'Update the admin balance to a new value',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'bal': {
-                        'type': 'NUMBER',
-                        'description': 'The new balance amount'
-                    }
-                },
-                'required': ['bal']
-            }
-        }
-    },
-    'admin_can_afford': {
-        'function': admin_can_afford,
-        'schema': {
-            'name': 'admin_can_afford',
-            'description': 'Check whether the admin balance is sufficient to cover a given amount',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The amount to check against admin balance'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'add_log_finance': {
-        'function': add_log_finance,
-        'schema': {
-            'name': 'add_log_finance',
-            'description': 'Add a new transaction entry to the finance logs',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'task': {
-                        'type': 'STRING',
-                        'description': 'Description or type of the financial task'
-                    },
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The transaction amount (negative for expenses, positive for income)'
-                    }
-                },
-                'required': ['task', 'amount']
-            }
-        }
-    },
-    'add_total_spent_finance': {
-        'function': add_total_spent_finance,
-        'schema': {
-            'name': 'add_total_spent_finance',
-            'description': 'Add an amount to total_spent in finance records',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The expense amount to add'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'add_profit_finance': {
-        'function': add_profit_finance,
-        'schema': {
-            'name': 'add_profit_finance',
-            'description': 'Add an amount to total_profit in finance records',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The profit amount to add'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'add_revenu_finance': {
-        'function': add_revenu_finance,
-        'schema': {
-            'name': 'add_revenu_finance',
-            'description': 'Add an amount to total_revenu in finance records',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The revenue amount to add'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'put_sold_product': {
-        'function': put_sold_product,
-        'schema': {
-            'name': 'put_sold_product',
-            'description': 'Record the quantity sold for a product ID in finance sold_products_count',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the sold product'
-                    },
-                    'quan': {
-                        'type': 'INTEGER',
-                        'description': 'The quantity sold'
-                    }
-                },
-                'required': ['id', 'quan']
-            }
-        }
-    },
     # Services - Orders
     'show_order_details': {
         'function': show_order_details,
@@ -639,27 +512,6 @@ ADMIN_TOOLS = {
                     }
                 },
                 'required': ['order_id']
-            }
-        }
-    },
-    'update_driver_earning': {
-        'function': update_driver_earning,
-        'schema': {
-            'name': 'update_driver_earning',
-            'description': 'Add an earning amount to a driver',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the driver'
-                    },
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The earning amount to add'
-                    }
-                },
-                'required': ['id', 'amount']
             }
         }
     },
@@ -1286,27 +1138,6 @@ RIDER_TOOLS = {
                     }
                 },
                 'required': ['order_id']
-            }
-        }
-    },
-    'update_driver_earning': {
-        'function': update_driver_earning,
-        'schema': {
-            'name': 'update_driver_earning',
-            'description': 'Add an earning amount to a driver',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the driver'
-                    },
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The earning amount to add'
-                    }
-                },
-                'required': ['id', 'amount']
             }
         }
     },

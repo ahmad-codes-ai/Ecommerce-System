@@ -1,25 +1,32 @@
 {
     "main_list": [
         {
-            "name": "Phone",
-            "cost_price": 1000,
-            "selling_price": 1500,
-            "quantity": 2,
+            "name": "phone",
+            "cost_price": 1200,
+            "selling_price": 2000,
+            "quantity": 17,
             "id": "1"
         },
         {
-            "name": "Laptop",
-            "cost_price": 3000,
-            "selling_price": 4000,
-            "quantity": 2,
+            "name": "laptop",
+            "cost_price": 2500,
+            "selling_price": 3700,
+            "quantity": 8,
             "id": "2"
         },
         {
             "name": "earbuds",
-            "cost_price": 45,
-            "selling_price": 95,
-            "quantity": 17,
+            "cost_price": 30,
+            "selling_price": 90,
+            "quantity": 121,
             "id": "3"
+        },
+        {
+            "name": "vr glasses",
+            "cost_price": 1500,
+            "selling_price": 2950,
+            "quantity": 13,
+            "id": "4"
         }
     ]
 }

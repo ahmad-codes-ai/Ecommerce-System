@@ -6,7 +6,7 @@
             "email": "bob@gmail.com",
             "password": "1122",
             "location": "lahore",
-            "earning": 21
+            "earning": 7
         },
         {
             "id": 2,
@@ -14,7 +14,7 @@
             "email": "tests",
             "password": "tests",
             "location": "test",
-            "earning": 49
+            "earning": 0
         }
     ]
 }

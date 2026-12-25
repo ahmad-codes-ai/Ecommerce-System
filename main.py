@@ -38,7 +38,7 @@ class App():
             print("6: Chat with AI")
             print("7: Quit")
 
-        elif self.current_user == 'admin':
+        elif self.current_user.get('role') == 'admin':
             print(f"-------------- Welcome to Admin Dashboard ---------------")
             print(f"Your current Balance is: {services.get_admin_balance()}$")
             print("1: See all products")
@@ -46,7 +46,8 @@ class App():
             print("3: Restock Product")
             print("4: Products with low quantity")
             print("5: See Analytics Dashboard")
-            print("6: Quit")
+            print("6: Chat with AI")
+            print("7: Quit")
 
         else:
             print("Invalid")   # This one 
@@ -102,7 +103,7 @@ class App():
             elif choice == 7:
                 self.handle_exit()
 
-        elif self.current_user == 'admin':
+        elif self.current_user.get('role') == 'admin':
             if choice == 1:
                 self.handle_show_all_products()
             elif choice == 2:
@@ -155,9 +156,6 @@ class App():
         if result is not False and result is not None:
             self.current_user = result
             print("Login Successfull")
-            print(self.current_user)
-            print(self.current_user.get('role'))
-            print(self.current_user.get('role') == 'user')
         else:
             print("Login Failed Plz try again")
 
@@ -193,8 +191,26 @@ class App():
             ai.run(user_text)
 
 
-    def admin_ai(self):
-        pass
+    def handle_admin_ai(self):
+
+        system_prompt = ''' This is the admin in a ecommerce store and you are an helpfull assistant who will help
+        manage the store. Noramaly talk in 2-3 lines to the point unless asked to go deep in detail and also use
+        the available tools whenever needed and can use any number of tool per response no limit just don't make up
+        facts from your store related always use the tools. An if any error occur tell him if we ask the technality of 
+        it bcz he is the one to make sure everything work smoothly ok. The name of admin is Ahmad'''
+
+        tools = ADMIN_TOOLS
+
+        ai = Agent(system_prompt,tools,[])
+
+        while True:
+
+            user_text = input("You: ")
+
+            if user_text == 'q':
+                break
+
+            ai.run(user_text)
 
 
 # User Handlers

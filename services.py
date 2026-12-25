@@ -17,10 +17,11 @@ def add_product(name,cp,sp,quan):
 
 
 def restock_product(id,quan):
+    print(f"I was called with id: {id} and quan: {quan}")
     bal = get_admin_balance()
     products = models.DB.load_products()
     for product in products['main_list']:
-        if product['id'] == id:
+        if product['id'] == str(id):
             cp = product['cost_price']
             cost = cp * quan
             if admin_can_afford(cost):
@@ -30,9 +31,14 @@ def restock_product(id,quan):
                 update_admin_balance(bal - cost)
                 add_log_finance('restock_prod',-cost)
                 add_total_spent_finance(cost)
+
+                print("Going to hit true in restock")
                 return True
             else:
+                print("Hitting the false on admin can afford")
                 return False
+    print("id never matched")
+    return False
 
 
 
@@ -40,7 +46,7 @@ def sell_prod(id,quan):
     products = models.DB.load_products()
 
     for product in products['main_list']:
-        if product['id'] == id:
+        if str(product['id']) == str(id):
             print("from sell prod i passed id check")
             if product['quantity'] - quan > 0:
                 print("from sell prod i passed quan check")
@@ -124,7 +130,7 @@ def get_product_sale_price(id):
     products = models.DB.load_products()
 
     for product in products['main_list']:
-        if product['id'] == id:
+        if str(product['id']) == str(id):
             return product['selling_price']
     return False 
 
@@ -133,7 +139,7 @@ def get_product_cost_price(id):
     products = models.DB.load_products()
 
     for product in products['main_list']:
-        if product['id'] == id:
+        if str(product['id']) == str(id):
             return product['cost_price']
     return False 
 
@@ -164,7 +170,6 @@ def checkout(user_id,user_location,):   # Will get customer dict
     user_cart = get_user_cart(user_id)
 
     if len(user_cart['items']) > 0:
-        print(f"I passed the first user cart items if")
 
         # Order Related Logic
         orders = models.DB.load_orders()
@@ -178,7 +183,6 @@ def checkout(user_id,user_location,):   # Will get customer dict
         if result:
             # Selling and updating product and finance
 
-            print("I am in inside the result if")
             d = {'products':user_cart['items'],'total':cart_total,'status':'pending','driver_id':None,'city':user_location}
             orders[order_id] = d      
             models.DB.put_orders(orders)
@@ -187,10 +191,8 @@ def checkout(user_id,user_location,):   # Will get customer dict
             return order_id
         
         else:
-            print("I will hit false bcz of not result")
             return False
 
-    print("I will hit false bcz of user cart items len is not > 0")
     return False
 
 
@@ -198,7 +200,7 @@ def product_exist(id):
     products = models.DB.load_products()
 
     for product in products['main_list']:
-        if product['id'] == id:
+        if str(product['id']) == str(id):
             return True
     return False  
 
@@ -207,7 +209,7 @@ def get_product_stock(id):
     products = models.DB.load_products()
 
     for product in products['main_list']:
-        if product['id'] == id:
+        if str(product['id']) == str(id):
             return product['quantity']
         return False
 
@@ -220,6 +222,7 @@ def show_all_orders(customer_id):
         cust = order.split('_')
         if int(cust[0]) == customer_id:
             print(f"{order} - {orders[order]['total']} - {orders[order]['status']}")
+            return {'order_id':order,'order_total':orders[order]['total'],'status':orders[order]['status']}
 
 
 
@@ -491,4 +494,4 @@ def clear_cart(uid):
     return False
 
 
-# Driver related methods already reading writing to DB.
+# In orders the cart total is 

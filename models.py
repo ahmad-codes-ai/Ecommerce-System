@@ -115,7 +115,6 @@ class DB():
 
     @staticmethod
     def put_cart(data):
-        print("The put cart is called")
         with open('Data/carts.json','w') as f:
             json.dump(data,f,indent=4)
 
