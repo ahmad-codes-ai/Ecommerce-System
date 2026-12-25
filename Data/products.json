@@ -13,6 +13,13 @@
             "selling_price": 4000,
             "quantity": 2,
             "id": "2"
+        },
+        {
+            "name": "earbuds",
+            "cost_price": 45,
+            "selling_price": 95,
+            "quantity": 20,
+            "id": "3"
         }
     ]
 }

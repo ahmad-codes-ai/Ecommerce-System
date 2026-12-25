@@ -292,184 +292,6 @@ ADMIN_TOOLS = {
             }
         }
     },
-    'add_log_finance': {
-        'function': add_log_finance,
-        'schema': {
-            'name': 'add_log_finance',
-            'description': 'Add a financial log entry for a task and amount',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'task': {
-                        'type': 'STRING',
-                        'description': 'The description or type of financial task'
-                    },
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The transaction amount'
-                    }
-                },
-                'required': ['task', 'amount']
-            }
-        }
-    },
-    'add_total_spent_finance': {
-        'function': add_total_spent_finance,
-        'schema': {
-            'name': 'add_total_spent_finance',
-            'description': 'Add an amount to total spent in finance records',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The amount to add to total spent'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'add_profit_finance': {
-        'function': add_profit_finance,
-        'schema': {
-            'name': 'add_profit_finance',
-            'description': 'Add an amount to total profit in finance records',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The amount to add to total profit'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'add_revenu_finance': {
-        'function': add_revenu_finance,
-        'schema': {
-            'name': 'add_revenu_finance',
-            'description': 'Add an amount to total revenue in finance records',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The amount to add to total revenue'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'admin_can_afford': {
-        'function': admin_can_afford,
-        'schema': {
-            'name': 'admin_can_afford',
-            'description': 'Check if the admin balance is sufficient for a given amount',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'amount': {
-                        'type': 'NUMBER',
-                        'description': 'The amount to check affordability for'
-                    }
-                },
-                'required': ['amount']
-            }
-        }
-    },
-    'get_product_sale_price': {
-        'function': get_product_sale_price,
-        'schema': {
-            'name': 'get_product_sale_price',
-            'description': 'Get the selling price of a product by ID',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the product'
-                    }
-                },
-                'required': ['id']
-            }
-        }
-    },
-    'get_product_cost_price': {
-        'function': get_product_cost_price,
-        'schema': {
-            'name': 'get_product_cost_price',
-            'description': 'Get the cost price of a product by ID',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the product'
-                    }
-                },
-                'required': ['id']
-            }
-        }
-    },
-    'product_exist': {
-        'function': product_exist,
-        'schema': {
-            'name': 'product_exist',
-            'description': 'Check if a product exists by ID',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the product'
-                    }
-                },
-                'required': ['id']
-            }
-        }
-    },
-    'get_product_stock': {
-        'function': get_product_stock,
-        'schema': {
-            'name': 'get_product_stock',
-            'description': 'Get the current stock quantity of a product by ID',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the product'
-                    }
-                },
-                'required': ['id']
-            }
-        }
-    },
-    'put_sold_product': {
-        'function': put_sold_product,
-        'schema': {
-            'name': 'put_sold_product',
-            'description': 'Record sold quantity for a product in finance sold_products_count',
-            'parameters': {
-                'type': 'OBJECT',
-                'properties': {
-                    'id': {
-                        'type': 'INTEGER',
-                        'description': 'The ID of the sold product'
-                    },
-                    'quan': {
-                        'type': 'INTEGER',
-                        'description': 'The quantity sold'
-                    }
-                },
-                'required': ['id', 'quan']
-            }
-        }
-    },
     'show_order_details': {
         'function': show_order_details,
         'schema': {
@@ -524,7 +346,6 @@ ADMIN_TOOLS = {
 }
 
 
- # Tools registery
 CUSTOMER_TOOLS = {
     'show_products': {
         'function': show_products,
@@ -565,7 +386,7 @@ CUSTOMER_TOOLS = {
                 'properties': {
                     'cart': {
                         'type': 'ARRAY',
-                        'description': 'List of [product_id, quantity] pairs in the cart'
+                        'description': 'List of items in the cart'
                     }
                 },
                 'required': ['cart']
@@ -582,7 +403,7 @@ CUSTOMER_TOOLS = {
                 'properties': {
                     'cart': {
                         'type': 'ARRAY',
-                        'description': 'List of [product_id, quantity] pairs in the cart'
+                        'description': 'List of items in the cart'
                     }
                 },
                 'required': ['cart']
@@ -600,9 +421,13 @@ CUSTOMER_TOOLS = {
                     'customer': {
                         'type': 'OBJECT',
                         'description': 'The customer object checking out'
+                    },
+                    'uid': {
+                        'type': 'INTEGER',
+                        'description': 'The user ID checking out'
                     }
                 },
-                'required': ['customer']
+                'required': ['customer', 'uid']
             }
         }
     },
@@ -644,16 +469,16 @@ CUSTOMER_TOOLS = {
         'function': show_all_orders,
         'schema': {
             'name': 'show_all_orders',
-            'description': 'Display all orders placed by a specific customer',
+            'description': 'Display all orders placed by a specific customer ID',
             'parameters': {
                 'type': 'OBJECT',
                 'properties': {
-                    'customer': {
-                        'type': 'OBJECT',
-                        'description': 'The customer object whose orders to display'
+                    'customer_id': {
+                        'type': 'INTEGER',
+                        'description': 'The ID of the customer whose orders to display'
                     }
                 },
-                'required': ['customer']
+                'required': ['customer_id']
             }
         }
     },
@@ -705,6 +530,69 @@ CUSTOMER_TOOLS = {
                     }
                 },
                 'required': ['id']
+            }
+        }
+    },
+    'add_to_cart': {
+        'function': add_to_cart,
+        'schema': {
+            'name': 'add_to_cart',
+            'description': 'Add an item to the user cart',
+            'parameters': {
+                'type': 'OBJECT',
+                'properties': {
+                    'uid': {
+                        'type': 'INTEGER',
+                        'description': 'User ID'
+                    },
+                    'pid': {
+                        'type': 'INTEGER',
+                        'description': 'Product ID'
+                    },
+                    'quan': {
+                        'type': 'INTEGER',
+                        'description': 'Quantity'
+                    }
+                },
+                'required': ['uid', 'pid', 'quan']
+            }
+        }
+    },
+    'remove_item_from_cart': {
+        'function': remove_item_from_cart,
+        'schema': {
+            'name': 'remove_item_from_cart',
+            'description': 'Remove an item from the user cart',
+            'parameters': {
+                'type': 'OBJECT',
+                'properties': {
+                    'uid': {
+                        'type': 'INTEGER',
+                        'description': 'User ID'
+                    },
+                    'pid': {
+                        'type': 'INTEGER',
+                        'description': 'Product ID'
+                    }
+                },
+                'required': ['uid', 'pid']
+            }
+        }
+    },
+    'clear_cart': {
+        'function': clear_cart,
+        'schema': {
+            'name': 'clear_cart',
+            'description': 'Clear the entire user cart',
+            'parameters': {
+                'type': 'OBJECT',
+                'properties': {
+                    'uid': {
+                        'type': 'INTEGER',
+                        'description': 'User ID'
+                    }
+                },
+                'required': ['uid']
             }
         }
     }

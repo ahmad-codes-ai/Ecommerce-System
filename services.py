@@ -12,7 +12,7 @@ def add_product(name,cp,sp,quan):
         update_admin_balance(bal-cost)
         add_log_finance('add_prod',-cost)
         add_total_spent_finance(cost)
-        return product
+        return True   # chnaged from returning the product
     return False
 
 
@@ -58,10 +58,19 @@ def sell_prod(id,quan):
         
 
 def show_products():
+
     products = models.DB.load_products()
-    print("ID \t \t Name \t \t \tPrice")
+    
     for product in products['main_list']:
         print(f"{product['id']} \t \t {product['name']} \t \t {product['selling_price']}$")
+
+
+def get_products():
+
+    products = models.DB.load_products()
+
+    return products
+
 
 
 def get_admin_balance():
@@ -363,7 +372,9 @@ def get_user_cart(uid):
     return d
 
 
-def item_in_cart(user_cart,uid,pid):
+def item_in_cart(uid,pid):
+
+    user_cart = get_user_cart(uid)
 
     if user_exist(uid):
         for p,q in user_cart['items']:
@@ -399,7 +410,7 @@ def increase_quantity_cart(uid,pid,quan):
 def update_user_cart(uid,pid,quan):   # This has problems
     carts = models.DB.load_carts()
     user_cart = get_user_cart(uid)
-    if item_in_cart(user_cart,uid,pid):
+    if item_in_cart(uid,pid):
 
         for cart in carts['main_list']:
             if cart['id'] == uid:  
@@ -426,7 +437,7 @@ def add_to_cart(uid,pid,quan):
     if user_exist(uid):
         user_cart = get_user_cart(uid)
 
-        if item_in_cart(user_cart,uid,pid):
+        if item_in_cart(uid,pid):
             increase_quantity_cart(uid,pid,quan)   # This is not updating carts.json
             return True
         
